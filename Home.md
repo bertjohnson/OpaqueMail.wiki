@@ -18,7 +18,7 @@ Getting started with the OpaqueMail .NET library is easy:
 
 First, download the latest release from [NuGet](https://www.nuget.org/packages/OpaqueMail/) or [GitHub](https://github.com/bertjohnson/OpaqueMail/zipball/master).
 
-Then check out the tutorial section for code samples.
+Then check out the [Tutorial](https://github.com/bertjohnson/OpaqueMail/wiki/Tutorial) page for code samples.
 
 The OpaqueMail .NET library is based on Microsoft .NET 4.5.
 
