@@ -11,8 +11,6 @@ It's easy to get started with the OpaqueMail .NET library.
 
 The latest release of the OpaqueMail .NET library is always available on GitHub from <https://github.com/bertjohnson/OpaqueMail/zipball/master>.
 
-For added security, the file's MD5 and SHA1 checksums can be verified on the OpaqueMail.org homepage.
-
 The OpaqueMail .NET library is based on Microsoft .NET 4.5.
 
 ### <a name='testclient'></a>Using the test client
