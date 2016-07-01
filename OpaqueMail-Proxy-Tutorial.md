@@ -506,7 +506,7 @@ Sample configuration file for a simple SMTP proxy that listens locally and forwa
 
 ###<a name='addingsignatures'></a>7. Adding signatures to outbound messages
 
-The OpaqueMail Proxy can be used to add static signatures to all outbound messages using the `<Signature/>` element. In text/html messages, signatures will be inserted before the closing <BODY/> tag. In text/plain messages, signatures are inserted at the end of the message.
+The OpaqueMail Proxy can be used to add static signatures to all outbound messages using the `<Signature/>` element. In text/html messages, signatures will be inserted before the closing BODY tag. In text/plain messages, signatures are inserted at the end of the message.
 
 Sample configuration file for a simple SMTP proxy that listens locally and forwards messages to Gmail, adding a disclaimer to all messages:
 
