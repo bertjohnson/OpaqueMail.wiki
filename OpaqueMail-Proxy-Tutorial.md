@@ -12,11 +12,11 @@ It's easy to get started with the OpaqueMail Proxy.
 2. [Encrypting outbound messages](#encrypting)
 3. [Removing S/MIME from proxied outgoing messages](#removingsmimesmtp)
 4. [Filtering outbound messages to certain IP addresses](#filtering)
-5. [Overriding the sender value for outbound messages](#overriding)
+5. [Overriding the sender value for outbound messages](#overridingsmtp)
 6. [Adding recipients to outbound messages](#addingrecipients)
 7. [Adding signatures to outbound messages](#addingsignatures)
 8. [Authenticating SMTP connections](#authenticating)
-9. [Redirecting email ports](#redirecting)
+9. [Redirecting email ports](#redirectingsmtp)
 10. [Debugging email development](#debuggingsmtp)
 11. [Exporting all outbound messages to .eml files](#exportingsmtp)
 
@@ -245,7 +245,7 @@ The following code block shows all available settings for the OpaqueMail proxy. 
 </Settings>
 ```
 
-##Proxying SMTP:
+##<a name='smtp'></a>Proxying SMTP:
 
 The Simple Mail Transfer Protocol (SMTP) is the ubiquitous standard for sending email. The OpaqueMail Proxy offers myriad options to make SMTP more flexible, from simply adding authentication to adding encryption and logging.
 
@@ -584,7 +584,7 @@ Sample configuration file for a simple SMTP proxy that listens locally and forwa
   </SMTP>
 ```
 
-###<a name='redirecting'></a>9. Redirecting email ports
+###<a name='redirectingsmtp'></a>9. Redirecting email ports
 
 One of the simplest uses of the OpaqueMail Proxy is to redirect SMTP traffic to use different ports. This can be useful when a local client is hardcoded to use a specific port or not use TLS / SSL protection, but the remote server's settings have been changed.
 
@@ -698,7 +698,7 @@ Sample configuration file for a simple SMTP proxy that listens locally on and fo
 
 Internet Message Access Protocol (IMAP) is a common option for email query and retrieval. It offers more capabilities than POP3 and continues to evolve. IMAP is supported by most enterprise hosts. The OpaqueMail Proxy offers several options to simplify working with IMAP.
 
-##*<a name='filteringimap'></a>1. Filtering incoming messages to certain IP addresses
+##<a name='filteringimap'></a>1. Filtering incoming messages to certain IP addresses
 
 IMAP traffic can be filtered via the OpaqueMail Proxy's `<AcceptedIPs/>` value. It serves as a whitelist, restricting traffic to local machine connections by default.
 
@@ -1030,7 +1030,7 @@ Sample configuration file for a simple POP3 proxy that listens locally and forwa
 </Settings>
 ```
 
-###<a href='redirectingpop3'></a>4. Redirecting email ports
+###<a name='redirectingpop3'></a>4. Redirecting email ports
 
 One of the simplest uses of the OpaqueMail Proxy is to redirect POP3 traffic to use different ports. This can be useful when a local client is hardcoded to use a specific port or not use TLS / SSL protection, but the remote server's settings have been changed.
 
