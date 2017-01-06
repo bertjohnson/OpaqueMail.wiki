@@ -47,16 +47,18 @@ The OpaqueMail.Net.SmtpClient inherits from the System.Net.Mail.SmtpClient base 
 
 If sending a standard, unsigned and unencrypted message, either of the System.Net.Mail.SmtpClient or OpaqueMail.Net.SmtpClient classes can be used with the Send() or SendAsync() methods. As you'll see in upcoming examples, differences only emerge when working with S/MIME messages.
 
-	// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
-	SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
-	smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
-	smtpClient.EnableSsl = true;
+```cs
+// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
+SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
+smtpClient.EnableSsl = true;
 	 
-	// Create a new MailMessage class with lorem ipsum.
-	MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
+// Create a new MailMessage class with lorem ipsum.
+MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
 	 
-	// Send the message asynchronously.
-	await smtpClient.SendAsync(message);`
+// Send the message asynchronously.
+await smtpClient.SendAsync(message);
+```
 
 **2. Sending an S/MIME signed email**
 
@@ -66,23 +68,25 @@ To specify that the message should be signed, first set the SmimeSigned property
 
 Finally, an S/MIME signing certificate needs to be assigned. This can be simplified using the CertHelper class's GetCertificateBySerialNumber or GetCertificateBySubjectName methods.
 
-	// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
-	SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
-	smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
-	smtpClient.EnableSsl = true;
+```cs
+// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
+SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
+smtpClient.EnableSsl = true;
 	 
-	// Create a new MailMessage class with lorem ipsum.
-	MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
+// Create a new MailMessage class with lorem ipsum.
+MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
 	 
-	// Specify that the message should be S/MIME signed, including its timestamp.
-	message.SmimeSigned = true;
-	message.SmimeSigningOptionFlags = SmimeSigningOptionFlags.SignTime;
+// Specify that the message should be S/MIME signed, including its timestamp.
+message.SmimeSigned = true;
+message.SmimeSigningOptionFlags = SmimeSigningOptionFlags.SignTime;
 	 
-	// Load the signing certificate from the Local Machine store.            
-	message.SmimeSigningCertificate = CertHelper.GetCertificateBySubjectName(StoreLocation.LocalMachine, "username@gmail.com");
+// Load the signing certificate from the Local Machine store.            
+message.SmimeSigningCertificate = CertHelper.GetCertificateBySubjectName(StoreLocation.LocalMachine, "username@gmail.com");
 	 
-	// Send the message.
-	await smtpClient.SendAsync(message);
+// Send the message.
+await smtpClient.SendAsync(message);
+```
 
 **3. Sending an S/MIME encrypted email**
 
@@ -90,19 +94,21 @@ Sending an S/MIME message with its envelope encrypted resembles sending a signed
 
 To specify that the message's envelope should be encrypted, simply set the SmimeEncryptedEnvelope property to true, then use Send() or SendAsync() as normal.
 
-	// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
-	SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
-	smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
-	smtpClient.EnableSsl = true;
+```cs
+// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
+SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
+smtpClient.EnableSsl = true;
+ 
+// Create a new MailMessage class with lorem ipsum.
+MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
 	 
-	// Create a new MailMessage class with lorem ipsum.
-	MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
+// Specify that the message's envelope should be S/MIME encrypted.
+message.SmimeEncryptedEnvelope = true;
 	 
-	// Specify that the message's envelope should be S/MIME encrypted.
-	message.SmimeEncryptedEnvelope = true;
-	 
-	// Send the message.
-	await smtpClient.SendAsync(message);
+// Send the message.
+await smtpClient.SendAsync(message);
+```
 
 **4. Sending an S/MIME triple-wrapped email**
 
@@ -110,27 +116,29 @@ Triple-wrapped messages provide additional safeguards over simply encrypted S/MI
 
 Sending a triple-wrapped S/MIME message combines the steps of signing and encrypting a message using the SmtpClient class. In addition to setting the SmimeSigned and SmimeEncryptedEnvelope properties to true, the SmimeTripleWrapped property needs to be true.
 
-	// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
-	SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
-	smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
-	smtpClient.EnableSsl = true;
+```cs
+// Instantiate a new SMTP connection to Gmail using TLS/SSL protection.
+SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+smtpClient.Credentials = new NetworkCredential("username@gmail.com", "Pass@word1");
+smtpClient.EnableSsl = true;
 	 
-	// Create a new MailMessage class with lorem ipsum.
-	MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
+// Create a new MailMessage class with lorem ipsum.
+MailMessage message = new MailMessage("username@gmail.com", "user@example.com", "Example subject", "Lorem ipsum body.");
 	 
-	// Specify that the message should be signed, have its envelope encrypted, and then be signed again (triple-wrapped).
-	message.SmimeSigned = true;
-	message.SmimeEncryptedEnvelope = true;
-	message.SmimeTripleWrapped = true;
+// Specify that the message should be signed, have its envelope encrypted, and then be signed again (triple-wrapped).
+message.SmimeSigned = true;
+message.SmimeEncryptedEnvelope = true;
+message.SmimeTripleWrapped = true;
 	 
-	// Specify that the message should be timestamped.
-	message.SmimeSigningOptionFlags = SmimeSigningOptionFlags.SignTime;
+// Specify that the message should be timestamped.
+message.SmimeSigningOptionFlags = SmimeSigningOptionFlags.SignTime;
 	 
-	// Load the signing certificate from the Local Machine store.            
-	message.SmimeSigningCertificate = CertHelper.GetCertificateBySubjectName(StoreLocation.LocalMachine, "username@gmail.com");
+// Load the signing certificate from the Local Machine store.            
+message.SmimeSigningCertificate = CertHelper.GetCertificateBySubjectName(StoreLocation.LocalMachine, "username@gmail.com");
 	 
-	// Send the message.
-	await smtpClient.SendAsync(message);
+// Send the message.
+await smtpClient.SendAsync(message);
+```
 
 ### <a name='imap'></a>Handling email with IMAP:
 
@@ -140,28 +148,32 @@ Internet Message Access Protocol (IMAP) is a common option for email query and r
 
 Connecting to an IMAP server with the OpaqueMail .NET library requires only a few steps. It requires instantiating an ImapClient class, calling the Connect() method, and calling the Authenticate() method.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
+```
 
 **2. Retrieving a list of IMAP messages**
 
 IMAP messages can be retrieved in bulk using the ImapClient class. The GetMessages() and GetMessagesAsync() methods are overloaded with multiple options to retrieve a certain number of messages, in either ascending or descending order, with either headers only or entire messages.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Retrieve up to 50 of the most recent messages from the "Inbox" mailbox.
-	List<MailMessage> recentMessages = imapClient.GetMessages("Inbox", 50);
+// Retrieve up to 50 of the most recent messages from the "Inbox" mailbox.
+List<MailMessage> recentMessages = imapClient.GetMessages("Inbox", 50);
 	 
-	// Retrieve up to 10 of the most recent messages from the "Inbox" mailbox asynchronously, with headers only.
-	List<MailMessage> messagesWithHeadersOnly = await imapClient.GetMessagesAsync("Inbox", 10, true);
+// Retrieve up to 10 of the most recent messages from the "Inbox" mailbox asynchronously, with headers only.
+List<MailMessage> messagesWithHeadersOnly = await imapClient.GetMessagesAsync("Inbox", 10, true);
 	 
-	// Retrieve up to 25 messages from the "Drafts" mailbox in reverse order, not setting the "Seen" flag.
-	List<MailMessage> messagesInReverse = imapClient.GetMessages("Drafts", 25, 0, true, false, false);
+// Retrieve up to 25 messages from the "Drafts" mailbox in reverse order, not setting the "Seen" flag.
+List<MailMessage> messagesInReverse = imapClient.GetMessages("Drafts", 25, 0, true, false, false);
+```
 
 **3. Downloading a specific IMAP message**
 
@@ -169,19 +181,21 @@ IMAP messages can be downloaded individually using the ImapClient class.
 
 The GetMessage() and GetMessageAsync() methods are overloaded with multiple options to retrieve a certain message by its index on the server. The GetMessageUid() and GetMessageUidAsync() methods do the same based on a message's Unique ID (UID). A boolean determines whether the entire message is returned or only its headers.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Retrieve the 5th most recent message.
-	MailMessage fifthIndexMessage = imapClient.GetMessage(5);
+// Retrieve the 5th most recent message.
+MailMessage fifthIndexMessage = imapClient.GetMessage(5);
 	 
-	// Retrieve the most recent message asynchronously, with headers only.
-	MailMessage messageHeadersOnly = await imapClient.GetMessageAsync("Inbox", 1, true);
+// Retrieve the most recent message asynchronously, with headers only.
+MailMessage messageHeadersOnly = await imapClient.GetMessageAsync("Inbox", 1, true);
 	 
-	span class="rem">// Retrieve the message with UID 57.
-	MailMessage uidlMessage = imapClient.GetMessageUid(57);
+// Retrieve the message with UID 57.
+MailMessage uidlMessage = imapClient.GetMessageUid(57);
+```
 
 **4. Searching IMAP messages**
 
@@ -189,16 +203,18 @@ Similar to simply retrieving messages using the GetMessages() and GetMessagesAsy
 
 Queries are defined directly as well-formatted strings in accordance with the IMAP standard.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Search the headers and body of each message asynchronously for the string "opaque".
-	List<MailMessage> searchOpaqueMessages = await imapClient.SearchAsync("TEXT \"opaque\"");
+// Search the headers and body of each message asynchronously for the string "opaque".
+List<MailMessage> searchOpaqueMessages = await imapClient.SearchAsync("TEXT \"opaque\"");
 	 
-	// Search each message for a sender with the word "Bert".
-	List<MailMessage> searchBertMessages = imapClient.Search("FROM \"Bert\"");
+// Search each message for a sender with the word "Bert".
+List<MailMessage> searchBertMessages = imapClient.Search("FROM \"Bert\"");
+```
 
 **5. Deleting IMAP messages**
 
@@ -206,22 +222,24 @@ IMAP messages can be deleted individually or as an array using the ImapClient cl
 
 The DeleteMessage(), DeleteMessageAsync(), DeleteMessages(), and DeleteMessagesAsync() delete one or more messages identified by index. The DeleteMessageUid(), DeleteMessageUidAsync(), DeleteMessagesUid(), and DeleteMessagesUidAsync() delete one or more messages identified by UID.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Delete the 7th most recent message from the Inbox mailbox.
-	imapClient.DeleteMessage("Inbox", 7);
+// Delete the 7th most recent message from the Inbox mailbox.
+imapClient.DeleteMessage("Inbox", 7);
 	 
-	// Delete the most recent message asynchronously.
-	await imapClient.DeleteMessageAsync("Inbox", 1);
+// Delete the most recent message asynchronously.
+await imapClient.DeleteMessageAsync("Inbox", 1);
 	 
-	// Delete the message with UID 215.
-	imapClient.DeleteMessageUid("Inbox", 215);
-	 
-	// Delete the 2nd, 3rd, and 5th most recent messages in the Drafts mailbox.
-	imapClient.DeleteMessages("Drafts", new int[] { 2, 3, 5 });
+// Delete the message with UID 215.
+imapClient.DeleteMessageUid("Inbox", 215);
+ 
+// Delete the 2nd, 3rd, and 5th most recent messages in the Drafts mailbox.
+imapClient.DeleteMessages("Drafts", new int[] { 2, 3, 5 });
+```
 
 **6. Getting a list of IMAP capabilities**
 
@@ -231,23 +249,25 @@ Sometimes, it may be useful to check a server's capability directly. This can be
 
 These capabilities are calculated upon logging into the IMAP server, so there are no roundtrips needed to verify a capability.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Get and output the IMAP server version and list of capabilities.
-	string imapVersion;
-	string[] capabilities = imapClient.GetCapabilities(out imapVersion);
-	Console.WriteLine("IMAP Server Version: " + imapVersion);
-	int capabilityIndex = 0;
-	foreach (string capability in capabilities)
-		Console.WriteLine("Capability #" + (++capabilityIndex) + ": " + capability);
-	 
-	// Alternatively, check for specific capabilities.
-	Console.WriteLine("Supports Idle: " + imapClient.SupportsIdle);
-	Console.WriteLine("Supports Multi-Append: " + imapClient.SupportsMultiAppend);
-	Console.WriteLine("Supports UID+: " + imapClient.SupportsUIDPlus);
+// Get and output the IMAP server version and list of capabilities.
+string imapVersion;
+string[] capabilities = imapClient.GetCapabilities(out imapVersion);
+Console.WriteLine("IMAP Server Version: " + imapVersion);
+int capabilityIndex = 0;
+foreach (string capability in capabilities)
+	Console.WriteLine("Capability #" + (++capabilityIndex) + ": " + capability);
+ 
+// Alternatively, check for specific capabilities.
+Console.WriteLine("Supports Idle: " + imapClient.SupportsIdle);
+Console.WriteLine("Supports Multi-Append: " + imapClient.SupportsMultiAppend);
+Console.WriteLine("Supports UID+: " + imapClient.SupportsUIDPlus);
+```
 
 **7. Appending IMAP messages**
 
@@ -255,13 +275,14 @@ The OpaqueMail .NET library's ImapClient class supports individual message appen
 
 When using AppendMessages() or AppendMessagesAsync(), the client first checks to see if the server supports IMAP's "MULTIAPPEND" extension, and uses that if so. If not, each message is appended individually.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Append an individual message.
-	imapClient.AppendMessage("INBOX",
+// Append an individual message.
+imapClient.AppendMessage("INBOX",
 	@"Date: " + DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss zzzz") + @"
 	From: Test User <username@gmail.com>
 	To: Me <user@example.com>
@@ -272,23 +293,26 @@ When using AppendMessages() or AppendMessagesAsync(), the client first checks to
 	 
 	This is a test of the APPEND command.", new string[] { @"\Seen" }, DateTime.Now);
 	 
-	// Append multiple message.
-	await imapClient.AppendMessagesAsync("INBOX", messageArray);
+// Append multiple message.
+await imapClient.AppendMessagesAsync("INBOX", messageArray);
+```
 
 **8. Copying IMAP messages**
 
 Messages can be copied between IMAP mailboxes using the ImapClient's CopyMessage(), CopyMessageAsync(), CopyMessageUid(), and CopyMessageUidAsync() methods.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Copy the 2nd message in the "Inbox" mailbox to the user's "Memories" mailbox asynchronously.
-	await imapClient.CopyMessageAsync("Inbox", 2, "Memories");
+// Copy the 2nd message in the "Inbox" mailbox to the user's "Memories" mailbox asynchronously.
+await imapClient.CopyMessageAsync("Inbox", 2, "Memories");
 	 
-	// Copy the message with UID "410" from the "Inbox" mailbox to the "Junk" mailbox.
-	imapClient.CopyMessageUid("Inbox", 410, "Junk");
+// Copy the message with UID "410" from the "Inbox" mailbox to the "Junk" mailbox.
+imapClient.CopyMessageUid("Inbox", 410, "Junk");
+```
 
 **9. Working with IMAP mailboxes**
 
@@ -302,28 +326,30 @@ ListMailboxes() and ListMailboxesAsync() return arrays of Mailbox objects with i
 
 If the extension is available, OpaqueMail uses the "XLIST" verb. ExamineMailbox() and ExamineMailboxAsync() return information about a particular mailbox via a Mailbox object, such as its size and number of messages.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Retrieve and print the list of all mailboxes, including the full hierarchy.
-	string[] mailboxNames = imapClient.ListMailboxNames(true);
-	int mailboxId = 0;
-	foreach (string mailboxName in mailboxNames)
-		Console.WriteLine("Mailbox #" + (++mailboxId) + ": " + mailboxName);
+// Retrieve and print the list of all mailboxes, including the full hierarchy.
+string[] mailboxNames = imapClient.ListMailboxNames(true);
+int mailboxId = 0;
+foreach (string mailboxName in mailboxNames)
+	Console.WriteLine("Mailbox #" + (++mailboxId) + ": " + mailboxName);
+ 
+// Select the "Drafts" mailbox asynchronously, ensuring subsequent commands take place within it.
+await imapClient.SelectMailboxAsync("Drafts");
 	 
-	// Select the "Drafts" mailbox asynchronously, ensuring subsequent commands take place within it.
-	await imapClient.SelectMailboxAsync("Drafts");
-	 
-	// Examine the "Important" mailbox and output some of its properties.
-	Mailbox importantMailbox = imapClient.ExamineMailbox("Important");
-	Console.WriteLine("Mailbox message count: " + importantMailbox.Count);
-	Console.WriteLine("Mailbox recent message count: " + importantMailbox.Recent);
-	Console.WriteLine("Mailbox next UID: " + importantMailbox.UidNext);
-	 
-	// Asyncrhonously delete the "Unused" mailbox.
-	await imapClient.DeleteMailboxAsync("Unused");
+// Examine the "Important" mailbox and output some of its properties.
+Mailbox importantMailbox = imapClient.ExamineMailbox("Important");
+Console.WriteLine("Mailbox message count: " + importantMailbox.Count);
+Console.WriteLine("Mailbox recent message count: " + importantMailbox.Recent);
+Console.WriteLine("Mailbox next UID: " + importantMailbox.UidNext);
+ 
+// Asyncrhonously delete the "Unused" mailbox.
+await imapClient.DeleteMailboxAsync("Unused");
+```
 
 **10. Working with IMAP subscriptions**
 
@@ -333,19 +359,21 @@ The ListSubscriptions() and ListSubscriptionsAsync() methods return arrays of Ma
 
 Subscriptions can be created through the SubscribeMailbox(), SubscribeMailboxAsync(), UnsubscribeMailbox(), and UnsubscribeMailboxAsync() methods.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Retrieve and print the list of all subscriptions, including the full hierarchy.
-	string[] mailboxNames = imapClient.ListSubscriptionNames(true);
-	int mailboxId = 0;
-	foreach (string mailboxName in mailboxNames)
-		Console.WriteLine("Mailbox #" + (++mailboxId) + ": " + mailboxName);
+// Retrieve and print the list of all subscriptions, including the full hierarchy.
+string[] mailboxNames = imapClient.ListSubscriptionNames(true);
+int mailboxId = 0;
+foreach (string mailboxName in mailboxNames)
+	Console.WriteLine("Mailbox #" + (++mailboxId) + ": " + mailboxName);
 	 
-	// Create a new subscription for the "Announcements" mailbox asynchronously.
-	await imapClient.SubscribeMailboxAsync("Announcements");
+// Create a new subscription for the "Announcements" mailbox asynchronously.
+await imapClient.SubscribeMailboxAsync("Announcements");
+```
 
 **11. Working with IMAP quotas**
 
@@ -353,16 +381,18 @@ The OpaqueMail .NET library enabled getting and settings quotas on supported IMA
 
 If supported, the methods GetQuota(), GetQuotaAsync(), GetQuotaRoot(), GetQuotaRootAsync(), SetQuota(), and SetQuotaRoot() can be used, which interact with QuotaUsage objects.
 
-	// Confirm the server supports quota commands.
-	if (imapClient.SupportsQuota)
-	{
-		// Determine and output the root quota usage.
-		QuotaUsage quotaRoot = imapClient.GetQuotaRoot("Inbox");
-		Console.WriteLine("Quota usage for Inbox: " + quotaRoot.Usage + " out of " + quotaRoot.QuotaMaximum);
-	 
-		// Asynchronously set the "Memories" mailbox to have a quota of 1 GB (1024 MB).
-		await imapClient.SetQuotaAsync("Memories", 1024);
-	}
+```cs
+// Confirm the server supports quota commands.
+if (imapClient.SupportsQuota)
+{
+	// Determine and output the root quota usage.
+	QuotaUsage quotaRoot = imapClient.GetQuotaRoot("Inbox");
+	Console.WriteLine("Quota usage for Inbox: " + quotaRoot.Usage + " out of " + quotaRoot.QuotaMaximum);
+ 
+	// Asynchronously set the "Memories" mailbox to have a quota of 1 GB (1024 MB).
+	await imapClient.SetQuotaAsync("Memories", 1024);
+}
+```
 
 **12. Encrypting IMAP with STARTTLS and compressing IMAP with DEFLATE**
 
@@ -370,18 +400,20 @@ IMAP traffic can be protected by TLS/SSL encryption either upon connecting to th
 
 If a server supports the "DEFLATE" compression algorithm, the StartDeflateCompression() can be used to minimize bandwidth. If the server doesn't support that algorithm, the session continues as normal.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
 	 
-	// Now that we're connected, start TLS protection.
-	imapClient.StartTLS();
+// Now that we're connected, start TLS protection.
+imapClient.StartTLS();
+ 
+// Authenticate.
+imapClient.Authenticate();
 	 
-	// Authenticate.
-	imapClient.Authenticate();
-	 
-	// If the remote server supports it, negotate DEFLATE compression.
-	imapClient.StartDeflateCompression();
+// If the remote server supports it, negotate DEFLATE compression.
+imapClient.StartDeflateCompression();
+```
 
 **13. Keeping IMAP connections alive**
 
@@ -393,23 +425,25 @@ Some servers also support the "Idle" command set. A client can start "idling" by
 
 You can check if an ImapClient is currently "idling" and running a command processing timer by accessing its IsIdle property.
 
-	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-	imapClient.Connect();
-	imapClient.Authenticate();
+```cs
+// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+imapClient.Connect();
+imapClient.Authenticate();
 	 
-	// Check how many messages there currently are.
-	int messageCount = await imapClient.GetMessageCountAsync();
-	Console.WriteLine("There are currently " + messageCount + " messages>");
+// Check how many messages there currently are.
+int messageCount = await imapClient.GetMessageCountAsync();
+Console.WriteLine("There are currently " + messageCount + " messages>");
 	 
-	// Sleep for 20 minutes, but process messages while idle.
-	imapClient.IdleStart();
-	System.Threading.Thread.Sleep(new TimeSpan(0, 20, 0));
-	imapClient.IdleStop();
+// Sleep for 20 minutes, but process messages while idle.
+imapClient.IdleStart();
+System.Threading.Thread.Sleep(new TimeSpan(0, 20, 0));
+imapClient.IdleStop();
+```
 
 **14. Handling IMAP events**
 
-The OpaqueMail .NET ">ImapClient class supports four events that can be responded to using .NET's eventing model.
+The OpaqueMail .NET ImapClient class supports four events that can be responded to using .NET's eventing model.
 
 If the client is unexpectedly disconnected from the server, the ImapClientDisconnectEvent is fired.
 
@@ -417,30 +451,32 @@ If the IMAP connection speed is throttled by the remote server, the ImapClientTh
 
 Whenever a message expunge notification is received, the ImapClientMessageExpungeEvent is fired.
 
-	// Whenever a message is expunged, show an alert.
-	private void imapClient_ImapClientMessageExpungeEvent(object sender, ImapClientEventArgs e)
-	{
-		MessageBox.Show("Message expunged.\r\n\r\nMailbox: " + e.MailboxName + "\r\nMessage ID: " + e.MessageId, "Message expunged.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-	}
+```cs
+// Whenever a message is expunged, show an alert.
+private void imapClient_ImapClientMessageExpungeEvent(object sender, ImapClientEventArgs e)
+{
+	MessageBox.Show("Message expunged.\r\n\r\nMailbox: " + e.MailboxName + "\r\nMessage ID: " + e.MessageId, "Message expunged.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+}
 	 
-	// Whenever a new message arrives, show an alert.
-	private void imapClient_ImapClientNewMessageEvent(object sender, ImapClientEventArgs e)
-	{
-		MessageBox.Show("New message received.\r\n\r\nMailbox: " + e.MailboxName + "\r\nMessage ID: " + e.MessageId, "New message received", MessageBoxButtons.OK, MessageBoxIcon.Information);
-	}
+// Whenever a new message arrives, show an alert.
+private void imapClient_ImapClientNewMessageEvent(object sender, ImapClientEventArgs e)
+{
+	MessageBox.Show("New message received.\r\n\r\nMailbox: " + e.MailboxName + "\r\nMessage ID: " + e.MessageId, "New message received", MessageBoxButtons.OK, MessageBoxIcon.Information);
+}
 	 
-	private async void Main()
-	{
-		// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
-		ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
-		imapClient.Connect();
-		imapClient.Authenticate();
-	 
-		// Create event handler for new messages and expunged messages.
-		imapClient.ImapClientNewMessageEvent += imapClient_ImapClientNewMessageEvent;
-		imapClient.ImapClientMessageExpungeEvent += imapClient_ImapClientMessageExpungeEvent;
-		await myImapClient.IdleStartAsync();
-	}
+private async void Main()
+{
+	// Instantiate a new IMAP connection to Gmail using TLS/SSL protection.
+	ImapClient imapClient = new ImapClient("imap.gmail.com", 993, "username@gmail.com", "Pass@word1", true);
+	imapClient.Connect();
+	imapClient.Authenticate();
+ 
+	// Create event handler for new messages and expunged messages.
+	imapClient.ImapClientNewMessageEvent += imapClient_ImapClientNewMessageEvent;
+	imapClient.ImapClientMessageExpungeEvent += imapClient_ImapClientMessageExpungeEvent;
+	await myImapClient.IdleStartAsync();
+}
+```
 
 ### <a name='pop3'></a>Handling email with POP3:
 
@@ -450,28 +486,32 @@ The Post Office Protocol version 3 (POP3) is the simplest mechanism for retrievi
 
 Connecting to a POP3 server with OpaqueMail is straightforward. It only requires instantiating a Pop3Client, calling the Connect() method, and optionally calling the Authenticate() method. Some POP3 servers are anonymous, and thus don't need the Authenticate() call.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
+```
 
 **2. Retrieving a list of POP3 messages**
 
 POP3 messages can be retrieved in bulk using the Pop3Client class. The GetMessages() and GetMessagesAsync() methods are overloaded with multiple options to retrieve a certain number of messages, in either ascending or descending order, with either headers only or entire messages.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
+ 
+// Retrieve up to 50 of the most recent messages.
+List<MailMessage> recentMessages = pop3Client.GetMessages(50);
 	 
-	// Retrieve up to 50 of the most recent messages.
-	List<MailMessage> recentMessages = pop3Client.GetMessages(50);
-	 
-	// Retrieve up to 10 of the most recent messages asynchronously, with headers only.
-	List<MailMessage> messagesWithHeadersOnly = await pop3Client.GetMessagesAsync(10, true);
-	 
-	// Retrieve up to 25 messages in reverse order.
-	List<MailMessage> messagesInReverse = pop3Client.GetMessages(25, 0, true);
+// Retrieve up to 10 of the most recent messages asynchronously, with headers only.
+List<MailMessage> messagesWithHeadersOnly = await pop3Client.GetMessagesAsync(10, true);
+ 
+// Retrieve up to 25 messages in reverse order.
+List<MailMessage> messagesInReverse = pop3Client.GetMessages(25, 0, true);
+```
 
 **3. Downloading a specific POP3 message**
 
@@ -479,19 +519,21 @@ POP3 messages can be downloaded individually using the Pop3Client class.
 
 The GetMessage() and GetMessageAsync() methods are overloaded with multiple options to retrieve a certain message by its index on the server. The GetMessageUid() and GetMessageUidAsync() methods do the same based on a message's UID as returned by the UIDL command. A boolean determines whether the entire message is returned or only its headers.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
 	 
-	// Retrieve the 5th most recent message.
-	MailMessage fifthIndexMessage = pop3Client.GetMessage(5);
+// Retrieve the 5th most recent message.
+MailMessage fifthIndexMessage = pop3Client.GetMessage(5);
 	 
-	// Retrieve the most recent message asynchronously, with headers only.
-	MailMessage messageHeadersOnly = await pop3Client.GetMessageAsync(1, true);
+// Retrieve the most recent message asynchronously, with headers only.
+MailMessage messageHeadersOnly = await pop3Client.GetMessageAsync(1, true);
 	 
-	// Retrieve the message with UID "whqtswO00WBw418f9t5JxYwZ" as returned by the UIDL command.
-	MailMessage uidlMessage = pop3Client.GetMessageUid("whqtswO00WBw418f9t5JxYwZ");
+// Retrieve the message with UID "whqtswO00WBw418f9t5JxYwZ" as returned by the UIDL command.
+MailMessage uidlMessage = pop3Client.GetMessageUid("whqtswO00WBw418f9t5JxYwZ");
+```
 
 **4. Deleting POP3 messages**
 
@@ -499,22 +541,24 @@ POP3 messages can be deleted individually or as an array using the Pop3Client cl
 
 The DeleteMessage(), DeleteMessageAsync(), DeleteMessages(), and DeleteMessagesAsync() delete one or more messages identified by index. The DeleteMessageUid(), DeleteMessageUidAsync(), DeleteMessagesUid(), and DeleteMessagesUidAsync() delete one or more messages identified by UID.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
 	 
-	// Delete the 7th most recent message.
-	pop3Client.DeleteMessage(7);
+// Delete the 7th most recent message.
+pop3Client.DeleteMessage(7);
 	 
-	// Delete the most recent message asynchronously.
-	await pop3Client.DeleteMessageAsync(7);
+// Delete the most recent message asynchronously.
+await pop3Client.DeleteMessageAsync(7);
+ 
+// Delete the message with UID "whqtswO00WBw418f9t5JxYwZ".
+pop3Client.DeleteMessageUid("whqtswO00WBw418f9t5JxYwZ");
 	 
-	// Delete the message with UID "whqtswO00WBw418f9t5JxYwZ".
-	pop3Client.DeleteMessageUid("whqtswO00WBw418f9t5JxYwZ");
-	 
-	// Delete the 2nd, 3rd, and 5th most recent messages.
-	pop3Client.DeleteMessages(new int[] { 2, 3, 5 });
+// Delete the 2nd, 3rd, and 5th most recent messages.
+pop3Client.DeleteMessages(new int[] { 2, 3, 5 });
+```
 
 **5. Getting a list of POP3 capabilities**
 
@@ -522,16 +566,17 @@ Modern POP3 servers advertise their extensions via the "CAPA" command, which can
 
 The GetCapabilities() and GetCapabilitiesAsync() methods return a string array of reported capabilities.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
-	 
-	// Get a list of capabilities, then loop through and print them out.
-	string[] capabilities = await pop3Client.GetCapabilitiesAsync();
-	foreach (string capability in capabilities)
-		Console.WriteLine("Capability reported: " + capability);
-
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
+ 
+// Get a list of capabilities, then loop through and print them out.
+string[] capabilities = await pop3Client.GetCapabilitiesAsync();
+foreach (string capability in capabilities)
+	Console.WriteLine("Capability reported: " + capability);
+```
 
 ### <a name='advanced'></a>Advanced techniques
 
@@ -543,25 +588,27 @@ The OpaqueMail .NET library processes S/MIME messages automatically. Regardless 
 
 The MailMessage class can be interrogated to check whether S/MIME operations were performed. If it was signed, the SmimeSigningCertificateChain will be populated.
 
-	// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
-	Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
-	pop3Client.Connect();
-	pop3Client.Authenticate();
+```cs
+// Instantiate a new POP3 connection to Gmail using TLS/SSL protection.
+Pop3Client pop3Client = new Pop3Client("pop.gmail.com", 995, "username@gmail.com", "Pass@word1", true);
+pop3Client.Connect();
+pop3Client.Authenticate();
 	 
-	// Retrieve the most recent message.
-	MailMessage mostRecentMessage = pop3Client.GetMessage(1);
+// Retrieve the most recent message.
+MailMessage mostRecentMessage = pop3Client.GetMessage(1);
 	 
-	// Output information about S/MIME operations performed on the message.
-	Console.WriteLine("S/MIME Signed?: " + mostRecentMessage.SmimeSigned);
-	if (mostRecentMessage.SmimeSigned)
-	{
-		// If the most recent message was signed, output its signing certificate chain.
-		int certIndex = 0;
-		foreach (X509Certificate2 cert in mostRecentMessage.SmimeSigningCertificateChain)
-			Console.WriteLine("S/MIME Certificate #" + (++certIndex) + ": " + cert.Subject);
-	}
-	Console.WriteLine("S/MIME Encrypted Envelope?: " + mostRecentMessage.SmimeEncryptedEnvelope);
-	Console.WriteLine("S/MIME Triple-Wrapped?: " + mostRecentMessage.SmimeTripleWrapped);
+// Output information about S/MIME operations performed on the message.
+Console.WriteLine("S/MIME Signed?: " + mostRecentMessage.SmimeSigned);
+if (mostRecentMessage.SmimeSigned)
+{
+	// If the most recent message was signed, output its signing certificate chain.
+	int certIndex = 0;
+	foreach (X509Certificate2 cert in mostRecentMessage.SmimeSigningCertificateChain)
+		Console.WriteLine("S/MIME Certificate #" + (++certIndex) + ": " + cert.Subject);
+}
+Console.WriteLine("S/MIME Encrypted Envelope?: " + mostRecentMessage.SmimeEncryptedEnvelope);
+Console.WriteLine("S/MIME Triple-Wrapped?: " + mostRecentMessage.SmimeTripleWrapped);
+```
 
 **2. Processing TNEF-encoded messages**
 
@@ -571,49 +618,57 @@ While not as common as it used to be, TNEF-encoded messages are still transmitte
 
 If you'd like to manually decode a TNEF-encoded message using the OpaqueMail .NET library, you can do so with the following code.
 
-	// Instantiate a TNEF Encoding object to process the byte array "tnefEncoddedBytes".
-	TnefEncoding tnefEncoding = new TnefEncoding(tnefEncodedBytes);
+```cs
+// Instantiate a TNEF Encoding object to process the byte array "tnefEncoddedBytes".
+TnefEncoding tnefEncoding = new TnefEncoding(tnefEncodedBytes);
 	 
-	// Loop through the TNEF-encoded attachments, outputting their names, content types, and sizes.
-	foreach (MimePart mimePart in tnefEncoding.MimeAttachments)
-	{
-		Console.WriteLine("MIME Part Name: " + mimePart.Name);
-		Console.WriteLine("MIME Part Content Type: " + mimePart.ContentType);
-		Console.WriteLine("MIME Part Size: " + mimePart.BodyBytes.Length);
-	}
+// Loop through the TNEF-encoded attachments, outputting their names, content types, and sizes.
+foreach (MimePart mimePart in tnefEncoding.MimeAttachments)
+{
+	Console.WriteLine("MIME Part Name: " + mimePart.Name);
+	Console.WriteLine("MIME Part Content Type: " + mimePart.ContentType);
+	Console.WriteLine("MIME Part Size: " + mimePart.BodyBytes.Length);
+}
+```
 
 **3. Loading a message from a .eml file**
 
 The OpaqueMail .NET library can load email messages directly from plaintext .eml and .msg files. To do so, use the MailMessage's static LoadFile() method to hydrate a new object.
 The following example uses the Functions helper class's ToMailAddressString helper method, which accepts a MailAddress or MailAddress collection and returns a readable string.
 
-	// Load a message from its .eml file representation, then output its subject, sender, and recipients.
-	MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
+```cs
+// Load a message from its .eml file representation, then output its subject, sender, and recipients.
+MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
 	 
-	Console.WriteLine("Message Subject: " + loadedMessage.Subject);
-	Console.WriteLine("Message Sender: " + Functions.ToMailAddressString(loadedMessage.From));
-	Console.WriteLine("Message Recipients: " + Functions.ToMailAddressString(loadedMessage.To));
+Console.WriteLine("Message Subject: " + loadedMessage.Subject);
+Console.WriteLine("Message Sender: " + Functions.ToMailAddressString(loadedMessage.From));
+Console.WriteLine("Message Recipients: " + Functions.ToMailAddressString(loadedMessage.To));
+```
 
 **4. Removing <Script/> tags from a message**
 
 The OpaqueMail .NET library includes several helper functions that tackle common email tasks. Javascript code easily can be stripped from a message by calling RemoveScriptTags() from the Functions helper class. In addition to removing <Script/> blocks, embedded event handlers like onclick will be removed.
 
-	// Load a message from its .eml file representation.
-	MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
+```cs
+// Load a message from its .eml file representation.
+MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
 	 
-	// Strip Javascript from the message's body prior to rendering it.
-	string scrubbedBodyToDisplay = Functions.RemoveScriptTags(loadedMessage.Body);
+// Strip Javascript from the message's body prior to rendering it.
+string scrubbedBodyToDisplay = Functions.RemoveScriptTags(loadedMessage.Body);
+```
 
 **5. Embedding attachments inline**
 
 One of the helper functions in OpaqueMail .NET's Functions helper class is EmbedAttachments(). This method will take a MIME attachment collection and replace any CID: attachment references in the body with their Base-64 encoded bytes. This is a common requirement for text/html emails.
 
-	// Load a message from its .eml file representation.
-	MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
+```cs
+// Load a message from its .eml file representation.
+MailMessage loadedMessage = MailMessage.LoadFile("C:\\message.eml");
 	 
-	// Load a web browser control and load it with the message's body, with attachments embedded.
-	WebBrowser browser = new WebBrowser();
-	browser.DocumentText = Functions.EmbedAttachments(message.Body, message.Attachments);
+// Load a web browser control and load it with the message's body, with attachments embedded.
+WebBrowser browser = new WebBrowser();
+browser.DocumentText = Functions.EmbedAttachments(message.Body, message.Attachments);
+```
 
 **6. Manually encoding or decoding text**
 
@@ -621,36 +676,38 @@ The OpaqueMail .NET library automatically handles message encoding/decoding auto
 
 Its Functions helper class exposes several encoding and decoding functions that may be useful.
 
-	// Attempt to convert a text/plain body to text/html.
-	Functions.ConvertPlainTextToHTML("This is a test link to http://opaquemail.org/");
-	// The example above outputs "This is a test link to <a href="http://opaquemail.org/">http://opaquemail.org/</a>".
+```cs
+// Attempt to convert a text/plain body to text/html.
+Functions.ConvertPlainTextToHTML("This is a test link to http://opaquemail.org/");
+// The example above outputs "This is a test link to <a href="http://opaquemail.org/">http://opaquemail.org/</a>".
 	 
-	// Escape Base-64 and quoted-printable encodings in message headers, as indicated by ?B? or ?Q?.
-	string decodedMailHeader = Functions.DecodeMailHeader(mailHeader);
+// Escape Base-64 and quoted-printable encodings in message headers, as indicated by ?B? or ?Q?.
+string decodedMailHeader = Functions.DecodeMailHeader(mailHeader);
 	 
-	// Encode a mail header, choosing the proper encoding.
-	string encodedMailHeader = Functions.EncodeMailHeader(mailHeader);
+// Encode a mail header, choosing the proper encoding.
+string encodedMailHeader = Functions.EncodeMailHeader(mailHeader);
 	 
-	// Decode a Base-64 encoded message.
-	string decodedString = Functions.FromBase64(base64EncodedString);
+// Decode a Base-64 encoded message.
+string decodedString = Functions.FromBase64(base64EncodedString);
 	 
-	// Decode a Modified UTF-7 string, as used for IMAP mailbox names.
-	string decodedMailBoxName = Functions.FromModifiedUTF7(mailBoxName);
+// Decode a Modified UTF-7 string, as used for IMAP mailbox names.
+string decodedMailBoxName = Functions.FromModifiedUTF7(mailBoxName);
 	 
-	// Decode a quoted-printable message.
-	decodedString = Functions.FromQuotedPrintable(quotedPrintableEncodedString);
+// Decode a quoted-printable message.
+decodedString = Functions.FromQuotedPrintable(quotedPrintableEncodedString);
 	 
-	// Span a mail header over multiple lines of 70 characters or fewer, per SMTP guidelines.
-	string spannedMailHeader = Functions.SpanHeaderLines(mailHeader);
+// Span a mail header over multiple lines of 70 characters or fewer, per SMTP guidelines.
+string spannedMailHeader = Functions.SpanHeaderLines(mailHeader);
 	 
-	// Encode a message in Base-64.
-	Functions.ToBase64String(decodedString);
+// Encode a message in Base-64.
+Functions.ToBase64String(decodedString);
 	 
-	// Encode a string as Modified UTF-7, as used for IMAP mailbox names.
-	string encodedMailboxName = Functions.ToModifiedUTF7(mailBoxName);
+// Encode a string as Modified UTF-7, as used for IMAP mailbox names.
+string encodedMailboxName = Functions.ToModifiedUTF7(mailBoxName);
 	 
-	// Decode a UUEncoded string.
-	Functions.UUDecode(uuEncodedString);
+// Decode a UUEncoded string.
+Functions.UUDecode(uuEncodedString);
 	 
-	// UUEncode a message.
-	Functions.UUEncode(unencodedString);
+// UUEncode a message.
+Functions.UUEncode(unencodedString);
+```
